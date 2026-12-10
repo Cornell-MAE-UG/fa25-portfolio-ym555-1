@@ -1,7 +1,7 @@
 ---
 layout: project
 title: System Groupwork Analysis
-description: 
+description: An analysis of boat behavior, passive design, and active roll stabilization
 technologies: N/A
 image: /assets/images/bode-plot.png
 ---

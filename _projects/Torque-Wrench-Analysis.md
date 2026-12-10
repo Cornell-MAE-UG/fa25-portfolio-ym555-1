@@ -201,16 +201,35 @@ The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relativ
 
 ### 1. CAD model and dimensions
 
+I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits. I added R0.5 in fillets where the head meets the handle to reduce the stress concentration there, and I also filleted the base and vertical edges of the drive.
+
 <figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
-  <img src="{{ '/assets/images/torque-wrench/design-dimensions.png' | relative_url }}"
-       alt="Top and side views of the torque wrench with key dimensions in inches"
-       style="width: 100%; height: auto; border-radius: 8px;">
+  <a href="{{ '/assets/images/torque-wrench/cad-drawing-sheet.png' | relative_url }}">
+  <img src="{{ '/assets/images/torque-wrench/cad-drawing.png' | relative_url }}"
+       alt="Fusion drawing of the torque wrench with side and top views and dimensions in inches"
+       style="width: 100%; height: auto; border-radius: 8px;"></a>
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 3. Key dimensions in inches, not to scale. The handle ends at the load point, 16 in from the center of the drive.
+    Figure 3. Side and top views of my design from Autodesk Fusion, with dimensions in inches. Click to open the full drawing sheet.
   </figcaption>
 </figure>
 
-I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits. I added R0.5 in fillets where the head meets the handle to reduce the stress concentration there, and I also filleted the base and vertical edges of the drive. The short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point. The model ends where the load is applied, 16 in from the center of the drive. A real wrench would extend past this point so the user has room to grip it.
+<div class="tw-table" markdown="1">
+
+| Key dimension | Value (in) |
+|:--|:-:|
+| Center of drive to load, L | 16 |
+| Overall length | 17 |
+| Stub behind the center of the drive | 1 |
+| Handle width, h | 0.3125 |
+| Handle thickness, b | 0.50 |
+| Head diameter | 0.75 |
+| Head to handle fillets | R0.5 |
+| Drive | 0.375 × 0.375, 0.5 tall |
+| Clamped part of the drive | Top 0.4 |
+| Drive vertical edge fillets | R0.05 |
+| Drive base fillet | R0.03 |
+
+</div>
 
 <figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
   <img src="{{ '/assets/images/torque-wrench/cad-views.png' | relative_url }}"
@@ -221,9 +240,7 @@ I modeled the design in Autodesk Fusion. The handle widens into a round head so 
   </figcaption>
 </figure>
 
-<div class="tw-todo" markdown="1">
-**TO ADD:** updated CAD image with the handle ending at 16 in, length of the stub behind the drive: \_\_\_\_ in, and fillet radius on the drive's vertical edges: \_\_\_\_ in
-</div>
+The short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point. The model ends where the load is applied, 16 in from the center of the drive. A real wrench would extend past this point so the user has room to grip it.
 
 ### 2. Material
 
@@ -265,31 +282,80 @@ I exported the CAD model from Fusion as a STEP file and analyzed it in ANSYS Mec
 
 ### 4. Stress contour
 
-<div class="tw-todo" markdown="1">
-**TO ADD: ANSYS contour plot of normal stress (same setup as Figure 2)**
-</div>
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/design-normal-stress.png' | relative_url }}"
+       alt="ANSYS plot of normal stress along the handle of my torque wrench design, from -75824 to 76169 psi"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 5. Normal stress along the length of the handle (X axis) for my design, in psi. The maximum is 76,169 psi in tension and the minimum is -75,824 psi in compression.
+  </figcaption>
+</figure>
+
+As in the baseline, one side of the handle is in tension and the other is in compression. The maximum and minimum are on opposite sides of the handle, just past the head fillet, and the stress drops toward zero at the loaded end. The round head and the stub behind the drive carry much less stress.
 
 ### 5. FEM summary
 
-<div class="tw-todo" markdown="1">
-**TO ADD: ANSYS results for my design**
+**Maximum normal stress from FEM (anywhere): 76.2 ksi**
+
+**Load point deflection from FEM: 1.37 in**
+
+#### Deflection
+
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/design-deformation.png' | relative_url }}"
+       alt="ANSYS total deformation plot of my torque wrench design, with a maximum of 1.3678 inches at the loaded end"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 6. Total deformation of my design in ANSYS, in inches. The maximum is 1.3678 in at the loaded end. The outline shows the undeformed shape.
+  </figcaption>
+</figure>
 
 <div class="tw-table" markdown="1">
 
-| | Hand | ANSYS |
-|:--|:-:|:-:|
-| Max normal stress, handle (ksi) | 73.7 | \_\_\_\_ |
-| Max normal stress, anywhere (ksi) | – | \_\_\_\_ |
-| Load point deflection (in) | 1.40 | \_\_\_\_ |
+| Load point deflection | Hand (in) | FEM (in) | FEM vs. hand |
+|:--|:-:|:-:|:-:|
+| Baseline | 0.421 | 0.467 | 10.8% higher |
+| My design | 1.40 | 1.37 | 2.5% lower |
+| **My design vs. baseline** | **3.3 times** | **2.9 times** | |
 
 </div>
 
-Location of the overall peak stress: \_\_\_\_
+My design meets the 1 inch requirement in both the hand calculation and the FEM model, while the baseline fails in both.
+
+The baseline deflects more in FEM than by hand, but my design deflects slightly less. The hand calculation assumes a uniform handle all the way to the center of the drive. In my design, the round head is much wider than the handle, so the section next to the drive, where the bending moment is largest, is stiffer than the calculation assumes. This outweighs the extra deflection from the twist of the drive.
+
+#### Normal stress
+
+<div class="tw-table" markdown="1">
+
+| Maximum normal stress | Hand (ksi) | FEM (ksi) | FEM vs. hand |
+|:--|:-:|:-:|:-:|
+| Baseline | 35.6 | 96.2 | 2.7 times |
+| My design | 73.7 | 76.2 | 3.3% higher |
+
 </div>
+
+In the baseline, the maximum stress was at the sharp corner where the drive meets the handle, so it was much higher than the hand calculation. In my design, the fillets on the drive and the wider head spread the load out. The maximum is now in the handle, where beam theory applies, so the two methods agree closely. The FEM stress is slightly higher because of a small stress concentration where the head fillet meets the handle.
+
+My handle carries about twice the stress of the baseline handle by design, because a thinner handle deflects more. Even so, the maximum stress anywhere in the FEM model is 21% lower than in the baseline.
+
+#### Safety factors from the FEM stress
+
+<div class="tw-table" markdown="1">
+
+| Safety factor | Required | Hand | FEM |
+|:--|:-:|:-:|:-:|
+| Strength, $$X_o$$ = 239 / 76.2 | ≥ 2 | 3.24 | **3.14** |
+| Crack growth, $$X_K$$ = 89 / 30.2 | ≥ 2 | 3.04 | **2.94** |
+| Fatigue, $$X_S$$ = 124 / 76.2 | ≥ 1.5 | 1.68 | **1.63** |
+
+</div>
+
+All three safety factors meet the requirements. Fatigue has the smallest margin.
 
 ### 6. Weight, cost and environment
 
-- **Weight:** about 0.82 lb for the whole part, including the head, drive and stub. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
+- **Weight:** about 0.81 lb for the whole part, including the head, drive and stub. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
 - **Corrosion resistance:** good. The supplier describes it as close to Type 304 stainless [2].
 - **Machinability:** best machined in the softer annealed condition, then aged at 950 °F.
 - **Recyclability:** stainless steels are widely recycled.
@@ -297,7 +363,7 @@ Location of the overall peak stress: \_\_\_\_
 <div class="tw-todo" markdown="1">
 **TO ADD from Granta**
 
-- Cost: \_\_\_\_ $/lb × 0.82 lb = $ \_\_\_\_
+- Cost: \_\_\_\_ $/lb × 0.81 lb = $ \_\_\_\_
 - Machinability rating and recyclability entry
 </div>
 
