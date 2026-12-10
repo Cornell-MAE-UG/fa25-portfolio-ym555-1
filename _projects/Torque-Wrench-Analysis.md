@@ -339,6 +339,33 @@ In the baseline, the maximum stress was at the sharp corner where the drive meet
 
 My handle carries about twice the stress of the baseline handle by design, because a thinner handle deflects more. Even so, the maximum stress anywhere in the FEM model is 21% lower than in the baseline.
 
+To compare the two methods along the whole handle, I plotted the FEM normal stress along a path on the tension side, at mid-thickness, starting at the loaded end.
+
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/design-path-stress.png' | relative_url }}"
+       alt="ANSYS path on the side of the handle and a graph of normal stress rising in a straight line to 70134 psi, then dropping at the head"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 7. Normal stress along a path on the side of the handle. The graph shows stress in psi against distance from the load in inches.
+  </figcaption>
+</figure>
+
+Beam theory predicts a straight line, because the bending moment grows with the distance x from the load:
+
+$$\sigma(x) = \frac{6Px}{bh^2} = \frac{6(37.5)\,x}{(0.50)(0.3125)^2} = 4608\,x \text{ psi}$$
+
+<div class="tw-table" markdown="1">
+
+| Distance from load, x (in) | Hand (psi) | FEM (psi) | Difference |
+|:-:|:-:|:-:|:-:|
+| 1.04 | 4,775 | 4,776 | < 0.1% |
+| 5.18 | 23,877 | 23,878 | < 0.1% |
+| 15.2 | 70,042 | 70,134 | 0.1% |
+
+</div>
+
+The two methods agree within about 0.1% at these points. The stress then drops sharply because the path enters the round head, which is wider and carries the load with much less stress. The overall maximum of 76.2 ksi is slightly higher than the 70.1 ksi on this graph because it is at the edge of the head fillet, between two of the points on the path.
+
 #### Safety factors from the FEM stress
 
 <div class="tw-table" markdown="1">
