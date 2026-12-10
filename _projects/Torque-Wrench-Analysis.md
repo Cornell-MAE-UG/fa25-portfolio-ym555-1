@@ -32,8 +32,6 @@ For MAE 3270, I designed a non-ratcheting, 3/8 inch drive torque wrench rated fo
 - Consider cost, machinability, weight, recyclability and corrosion resistance
 </div>
 
-**Worked with:** *(add partner's name, or delete this line)*
-
 ## Summary
 
 <div class="tw-table" markdown="1">
@@ -212,16 +210,23 @@ The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relativ
   </figcaption>
 </figure>
 
-<div class="tw-todo" markdown="1">
-**TO ADD: CAD image(s) showing all key dimensions**
-</div>
+I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits, and the short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point.
 
-<!-- Save the image in assets/images/torque-wrench/, then replace the TO ADD box with:
 <figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
-  <img src="/fa25-portfolio-ym555-1/assets/images/torque-wrench/cad.png" alt="CAD model of the torque wrench" style="width: 100%; height: auto; border-radius: 8px;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">Figure 4. CAD model.</figcaption>
+  <img src="{{ '/assets/images/torque-wrench/cad-views.png' | relative_url }}"
+       alt="Isometric, top and side views of the torque wrench CAD model"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 4. CAD model of my design in Autodesk Fusion.
+  </figcaption>
 </figure>
--->
+
+<div class="tw-todo" markdown="1">
+**TO ADD: finish the CAD**
+
+- Add the R0.5 in fillets between the head and the handle shown in Figure 3, then update Figure 4
+- Length of the stub behind the drive: \_\_\_\_ in
+</div>
 
 ### 2. Material
 
@@ -281,7 +286,7 @@ Location of the overall peak stress: \_\_\_\_
 
 ### 6. Weight, cost and environment
 
-- **Weight:** about 0.95 lb for the whole part, including the head, drive and grip. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
+- **Weight:** about 1.0 lb for the whole part, including the head, drive, grip and stub. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
 - **Corrosion resistance:** good. The supplier describes it as close to Type 304 stainless [2].
 - **Machinability:** best machined in the softer annealed condition, then aged at 950 °F.
 - **Recyclability:** stainless steels are widely recycled.
@@ -289,7 +294,7 @@ Location of the overall peak stress: \_\_\_\_
 <div class="tw-todo" markdown="1">
 **TO ADD from Granta**
 
-- Cost: \_\_\_\_ $/lb × 0.95 lb = $ \_\_\_\_
+- Cost: \_\_\_\_ $/lb × 1.0 lb = $ \_\_\_\_
 - Machinability rating and recyclability entry
 </div>
 
