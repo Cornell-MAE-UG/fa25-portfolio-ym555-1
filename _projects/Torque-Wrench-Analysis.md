@@ -206,23 +206,23 @@ The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relativ
        alt="Top and side views of the torque wrench with key dimensions in inches"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 3. Key dimensions in inches, not to scale. The head is wider than the handle so the drive fits.
+    Figure 3. Key dimensions in inches, not to scale. The handle ends at the load point, 16 in from the center of the drive.
   </figcaption>
 </figure>
 
-I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits. I added R0.5 in fillets where the head meets the handle to reduce the stress concentration there. The short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point.
+I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits. I added R0.5 in fillets where the head meets the handle to reduce the stress concentration there, and I also filleted the base and vertical edges of the drive. The short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point. The model ends where the load is applied, 16 in from the center of the drive. A real wrench would extend past this point so the user has room to grip it.
 
 <figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
   <img src="{{ '/assets/images/torque-wrench/cad-views.png' | relative_url }}"
-       alt="Isometric, top and side views of the torque wrench CAD model"
+       alt="Isometric view of the torque wrench CAD model with a close-up of the head and drive"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 4. CAD model of my design in Autodesk Fusion.
+    Figure 4. CAD model of my design in Autodesk Fusion, with a close-up of the round head and the filleted drive.
   </figcaption>
 </figure>
 
 <div class="tw-todo" markdown="1">
-**TO ADD:** length of the stub behind the drive: \_\_\_\_ in
+**TO ADD:** updated CAD image with the handle ending at 16 in, length of the stub behind the drive: \_\_\_\_ in, and fillet radius on the drive's vertical edges: \_\_\_\_ in
 </div>
 
 ### 2. Material
@@ -251,7 +251,7 @@ I estimated the fatigue strength from the ultimate strength, using a straight li
 
 ### 3. Loads and boundary conditions
 
-All displacements are fixed on the drive's four side faces and top over its upper 0.4 in. A force of 37.5 lbf acts perpendicular to the handle at x = 16 in, which gives 37.5 × 16 = 600 in-lbf.
+All displacements are fixed on the drive's four side faces and top over its upper 0.4 in. A force of 37.5 lbf acts perpendicular to the handle on its end face, 16 in from the center of the drive, which gives 37.5 × 16 = 600 in-lbf.
 
 <div class="tw-todo" markdown="1">
 **TO ADD: ANSYS image showing the fixed support and applied force**
@@ -283,7 +283,7 @@ Location of the overall peak stress: \_\_\_\_
 
 ### 6. Weight, cost and environment
 
-- **Weight:** about 1.0 lb for the whole part, including the head, drive, grip and stub. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
+- **Weight:** about 0.82 lb for the whole part, including the head, drive and stub. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
 - **Corrosion resistance:** good. The supplier describes it as close to Type 304 stainless [2].
 - **Machinability:** best machined in the softer annealed condition, then aged at 950 °F.
 - **Recyclability:** stainless steels are widely recycled.
@@ -291,7 +291,7 @@ Location of the overall peak stress: \_\_\_\_
 <div class="tw-todo" markdown="1">
 **TO ADD from Granta**
 
-- Cost: \_\_\_\_ $/lb × 1.0 lb = $ \_\_\_\_
+- Cost: \_\_\_\_ $/lb × 0.82 lb = $ \_\_\_\_
 - Machinability rating and recyclability entry
 </div>
 
