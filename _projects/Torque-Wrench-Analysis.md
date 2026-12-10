@@ -210,7 +210,7 @@ The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relativ
   </figcaption>
 </figure>
 
-I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits, and the short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point.
+I modeled the design in Autodesk Fusion. The handle widens into a round head so that the 3/8 inch drive fits. I added R0.5 in fillets where the head meets the handle to reduce the stress concentration there. The short stub behind the drive carries no load, so it does not affect the handle's deflection at the load point.
 
 <figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
   <img src="{{ '/assets/images/torque-wrench/cad-views.png' | relative_url }}"
@@ -222,10 +222,7 @@ I modeled the design in Autodesk Fusion. The handle widens into a round head so 
 </figure>
 
 <div class="tw-todo" markdown="1">
-**TO ADD: finish the CAD**
-
-- Add the R0.5 in fillets between the head and the handle shown in Figure 3, then update Figure 4
-- Length of the stub behind the drive: \_\_\_\_ in
+**TO ADD:** length of the stub behind the drive: \_\_\_\_ in
 </div>
 
 ### 2. Material
