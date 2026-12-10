@@ -16,15 +16,15 @@ base.su = 370e3; base.KIC = 15e3; base.sfat = 150e3; base.rho = 0.29;
 % ---- Final design -------------------------------------------------------
 des.name = 'Final design, Custom 465 H950';
 des.L = 16;  des.h = 0.3125;  des.b = 0.50;
-des.E = 28.7e6;      % CONFIRM in Granta
-des.nu = 0.30;       % CONFIRM in Granta
-des.su = 239e3;      % yield strength, data sheet (ductile -> use yield)
-des.KIC = 89e3;      % data sheet
+des.E = 28.7e6;      % Granta: 28.1e6 to 29.5e6
+des.nu = 0.30;       % Granta: 0.274 to 0.286 (little effect on bending)
+des.su = 239e3;      % yield, data sheet (Granta: 223e3 to 242e3)
+des.KIC = 89e3;      % data sheet (Granta: 61.4e3 to 75.1e3)
 sut = 254e3;         % ultimate strength, data sheet
 % S-N estimate: 0.75*Su at 10^3 cycles, 100 ksi at 10^6 cycles (steel, Su > 200 ksi)
 B = -log10(0.75*sut/100e3)/3;
 A = (0.75*sut)^2/100e3;
-des.sfat = A*(1e5)^B;   % REPLACE with Granta value at 1e5 cycles, R = -1
+des.sfat = A*(1e5)^B;   % Granta: 124e3 to 150e3 at 1e5 cycles, R = -1
 des.rho = 0.283;        % 7.83 g/cm^3, data sheet
 
 designs = {base, des};

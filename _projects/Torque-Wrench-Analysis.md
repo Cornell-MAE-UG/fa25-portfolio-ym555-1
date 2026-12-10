@@ -115,11 +115,18 @@ The difference comes from what each method includes. The hand calculation only c
 
 Because of this, the peak should not be compared directly with beam theory. The fair comparison is the stress on the side of the handle a short distance from the drive.
 
-<div class="tw-todo" markdown="1">
-**TO ADD: handle stress from a path in ANSYS**
+To make that comparison, I plotted the FEM normal stress along a path on the compression side of the handle, starting at the loaded end.
 
-- Normal stress on the side of the handle near the drive: \_\_\_\_ ksi, compared with 35.56 ksi from the hand calculation (\_\_\_\_ % difference)
-</div>
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/baseline-path-stress.png' | relative_url }}"
+       alt="ANSYS path on the side of the baseline handle and a graph of normal stress falling in a straight line to -34902 psi, then returning to zero past the drive"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 3. Normal stress along a path on the side of the baseline handle. The graph shows stress in psi against distance from the loaded end in inches. The values are negative because this side is in compression.
+  </figcaption>
+</figure>
+
+The largest handle stress on the path is **34.9 ksi**, only **1.8% lower than the hand calculation** of 35.56 ksi. This shows that beam theory works well for the handle, and that the 96.2 ksi maximum is a local effect at the drive. The stress returns to zero past the drive because that end of the handle carries no load.
 
 ### How do the FEM and hand calculated displacements compare?
 
@@ -163,7 +170,7 @@ The von Mises stress in the drive is √3 × 54.7 = 94.7 ksi. This is the same f
 
 <small>*Approximate typical properties, used for screening only. Drive X<sub>o</sub> uses the 94.7 ksi von Mises stress.</small>
 
-A wider handle would fix 17-4PH and titanium in the handle, but the drive size is fixed at 3/8 inch, so only a stronger material helps there. That is why I chose **Custom 465 stainless steel in the H950 condition**. The trade-off is a higher cost than 17-4PH.
+A wider handle would fix 17-4PH and titanium in the handle, but the drive size is fixed at 3/8 inch, so only a stronger material helps there. That is why I chose **Custom 465 stainless steel in the H950 condition**. The trade-off is that it is difficult to machine once it is hardened.
 
 ### Choosing the handle width
 
@@ -179,7 +186,7 @@ A wider handle would fix 17-4PH and titanium in the handle, but the drive size i
 
 </div>
 
-Fatigue is the governing limit. At h = 0.300 in the fatigue margin is only 3%, which the stress concentration at the head could use up. h = 5/16 in leaves 12% and is a standard size.
+With these material properties, fatigue is the governing limit. At h = 0.300 in the fatigue margin is only 3%, which the stress concentration at the head could use up. h = 5/16 in leaves 12% and is a standard size.
 
 ### Final hand calculations
 
@@ -209,7 +216,7 @@ I modeled the design in Autodesk Fusion. The handle widens into a round head so 
        alt="Fusion drawing of the torque wrench with side and top views and dimensions in inches"
        style="width: 100%; height: auto; border-radius: 8px;"></a>
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 3. Side and top views of my design from Autodesk Fusion, with dimensions in inches. Click to open the full drawing sheet.
+    Figure 4. Side and top views of my design from Autodesk Fusion, with dimensions in inches. Click to open the full drawing sheet.
   </figcaption>
 </figure>
 
@@ -236,7 +243,7 @@ I modeled the design in Autodesk Fusion. The handle widens into a round head so 
        alt="Isometric view of the torque wrench CAD model with a close-up of the head and drive"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 4. CAD model of my design in Autodesk Fusion, with a close-up of the round head and the filleted drive.
+    Figure 5. CAD model of my design in Autodesk Fusion, with a close-up of the round head and the filleted drive.
   </figcaption>
 </figure>
 
@@ -250,21 +257,19 @@ Custom 465 is a martensitic, age-hardenable stainless steel. H950 means it is ag
 
 | Property | Value | Source |
 |:--|:--|:--|
-| Yield strength | 239 ksi | Data sheet [1] |
+| Yield strength | 239 ksi | Data sheet [1]; Granta gives 223 to 242 [5] |
 | Ultimate strength | 254 ksi | Data sheet [1] |
-| Fracture toughness | 89 ksi√in | Data sheet [1] |
-| Density | 0.283 lb/in³ | Data sheet [1] |
-| Young's modulus | 28.7 × 10⁶ psi | Typical value |
-| Poisson's ratio | 0.30 | Typical value |
-| Fatigue strength, 10⁵ cycles, R = −1 | 124 ksi | Estimate |
+| Fracture toughness | 89 ksi√in | Data sheet [1]; Granta gives 61.4 to 75.1 [5] |
+| Density | 0.283 lb/in³ | Data sheet [1]; Granta gives 0.280 to 0.286 [5] |
+| Young's modulus | 28.7 × 10⁶ psi | Granta gives 28.1 to 29.5 [5] |
+| Poisson's ratio | 0.30 | Typical value; Granta gives 0.274 to 0.286 [5] |
+| Fatigue strength, 10⁵ cycles, R = −1 | 124 ksi | Estimate; Granta gives 124 to 150 [5] |
 
 </div>
 
-I estimated the fatigue strength from the ultimate strength, using a straight line on log-log axes from 0.75 × 254 = 190.5 ksi at 10³ cycles to 100 ksi at 10⁶ cycles, the usual limit for steels above 200 ksi [3, 4].
+I estimated the fatigue strength from the ultimate strength, using a straight line on log-log axes from 0.75 × 254 = 190.5 ksi at 10³ cycles to 100 ksi at 10⁶ cycles, the usual limit for steels above 200 ksi [3, 4]. Granta's fatigue strength model gives 124 to 150 ksi for the same conditions, so my estimate matches the low end of its range.
 
-<div class="tw-todo" markdown="1">
-**TO ADD: Granta check** – confirm Young's modulus, Poisson's ratio and fatigue strength. If the fatigue strength changes, update the fatigue safety factor.
-</div>
+The Poisson's ratio I used is slightly above Granta's range. This has almost no effect on the results, because bending of the handle depends on Young's modulus.
 
 ### 3. Loads and boundary conditions
 
@@ -276,9 +281,18 @@ I exported the CAD model from Fusion as a STEP file and analyzed it in ANSYS Mec
 4. **Load:** I applied a 37.5 lbf force in the Y direction on the end face of the handle, 16 in from the center of the drive. This gives the rated torque, 37.5 × 16 = 600 in-lbf.
 5. **Results:** The outputs are the total deformation and the normal stress along the length of the handle (X axis).
 
-<div class="tw-todo" markdown="1">
-**TO ADD:** ANSYS image showing the fixed support and applied force, and the reaction moment at the support: \_\_\_\_ in-lbf (should be 600)
-</div>
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/design-setup.png' | relative_url }}"
+       alt="ANSYS model showing the zero displacement support on the top of the drive, labeled A, and the 37.5 lbf force on the end of the handle, labeled B"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 6. Loads and boundary conditions in ANSYS. A: zero displacement on the top 0.4 in of the drive. B: 37.5 lbf force in the Y direction on the end face of the handle.
+  </figcaption>
+</figure>
+
+**Checking the setup:** the reaction moment at the support should balance the applied torque. ANSYS gives 600 in-lbf about the axis of the drive (Z), which matches the rated torque of 37.5 × 16 = 600 in-lbf.
+
+There is also a small moment of 20.6 in-lbf about the handle's axis (X). This is because the force acts at the middle of the handle's thickness, 0.55 in below the middle of the clamped part of the drive: 37.5 × 0.55 = 20.6 in-lbf.
 
 ### 4. Stress contour
 
@@ -287,7 +301,7 @@ I exported the CAD model from Fusion as a STEP file and analyzed it in ANSYS Mec
        alt="ANSYS plot of normal stress along the handle of my torque wrench design, from -75824 to 76169 psi"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 5. Normal stress along the length of the handle (X axis) for my design, in psi. The maximum is 76,169 psi in tension and the minimum is -75,824 psi in compression.
+    Figure 7. Normal stress along the length of the handle (X axis) for my design, in psi. The maximum is 76,169 psi in tension and the minimum is -75,824 psi in compression.
   </figcaption>
 </figure>
 
@@ -306,7 +320,7 @@ As in the baseline, one side of the handle is in tension and the other is in com
        alt="ANSYS total deformation plot of my torque wrench design, with a maximum of 1.3678 inches at the loaded end"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 6. Total deformation of my design in ANSYS, in inches. The maximum is 1.3678 in at the loaded end. The outline shows the undeformed shape.
+    Figure 8. Total deformation of my design in ANSYS, in inches. The maximum is 1.3678 in at the loaded end. The outline shows the undeformed shape.
   </figcaption>
 </figure>
 
@@ -346,7 +360,7 @@ To compare the two methods along the whole handle, I plotted the FEM normal stre
        alt="ANSYS path on the side of the handle and a graph of normal stress rising in a straight line to 70134 psi, then dropping at the head"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 7. Normal stress along a path on the side of the handle. The graph shows stress in psi against distance from the load in inches.
+    Figure 9. Normal stress along a path on the side of the handle. The graph shows stress in psi against distance from the load in inches.
   </figcaption>
 </figure>
 
@@ -378,47 +392,51 @@ The two methods agree within about 0.1% at these points. The stress then drops s
 
 </div>
 
-All three safety factors meet the requirements. Fatigue has the smallest margin.
+All three safety factors meet the requirements.
+
+**Checking against Granta's lowest values:** the supplier's yield strength and fracture toughness are higher than the low end of Granta's ranges, so I repeated the check with Granta's minimum values.
+
+<div class="tw-table" markdown="1">
+
+| Safety factor | Granta minimum | Required | FEM |
+|:--|:-:|:-:|:-:|
+| Strength, $$X_o$$ | 223 ksi | ≥ 2 | **2.93** |
+| Crack growth, $$X_K$$ | 61.4 ksi√in | ≥ 2 | **2.03** |
+| Fatigue, $$X_S$$ | 124 ksi | ≥ 1.5 | **1.63** |
+
+</div>
+
+The design still passes, but crack growth now has the smallest margin. This also supports my choice of h = 0.3125 in. At h = 0.300 in, the crack growth safety factor with Granta's minimum toughness would be only 1.93 from the hand calculation, which is below the requirement.
 
 ### 6. Weight, cost and environment
 
 - **Weight:** about 0.81 lb for the whole part, including the head, drive and stub. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
-- **Corrosion resistance:** good. The supplier describes it as close to Type 304 stainless [2].
-- **Machinability:** best machined in the softer annealed condition, then aged at 950 °F.
-- **Recyclability:** stainless steels are widely recycled.
+- **Material cost:** about **$3.12**. Granta lists Custom 465 H950 at $3.63 to $4.08 per lb [5], so 0.81 lb costs $2.94 to $3.30. This is about half the $6.26 material cost of the baseline.
+- **Corrosion resistance:** Granta rates it excellent in both fresh and salt water [5], and the supplier describes it as close to Type 304 stainless [2].
+- **Machinability:** difficult in the hardened H950 condition. Granta lists a machining speed of only 22 surface feet per minute and a hardness of 47 to 53 HRC [5]. It would be easier to machine in the softer annealed condition and then age at 950 °F.
+- **Recyclability:** Granta lists it as recyclable, with a recycled fraction of 38% in current supply. It is not listed as functionally recyclable, so it would likely be recycled into a lower grade material [5].
 
-<div class="tw-todo" markdown="1">
-**TO ADD from Granta**
-
-- Cost: \_\_\_\_ $/lb × 0.81 lb = $ \_\_\_\_
-- Machinability rating and recyclability entry
-</div>
+Machinability is the main drawback of this material. Its low material cost and corrosion resistance are advantages.
 
 ## Reflection
 
 **What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
 
-<div class="tw-todo" markdown="1">
-**TO ADD: your answer**
-</div>
+I would consider adding a cover to the handle so that it is more comfortable to hold. My current design is a bare rectangular steel bar, so a cover would make it easier for the user to grip while applying the load.
 
 **What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-<div class="tw-todo" markdown="1">
-**TO ADD: your answer**
-</div>
+I would need to know how machinable this torque wrench is and what the lead time would be, so that I could plan the manufacturing timeline.
 
 **Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
 
-<div class="tw-todo" markdown="1">
-**TO ADD: your answer**
-</div>
+I would ask the machine shop engineers at my company. They work with these materials and processes directly, so they could tell me how difficult the design is to machine and how long it would take to make.
 
 **Why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
 
-<div class="tw-todo" markdown="1">
-**TO ADD: your answer**
-</div>
+Engineers need to keep learning because people specialize in different areas of engineering. Learning new skills outside my own area will broaden my views and help me consider parts of a design that I might otherwise overlook.
+
+I also think it is important to reflect on past decisions to make sure I made the best one possible and, if I did not, to figure out how to improve it. Throughout my career, I plan to keep reflecting on my decision-making skills and to ask more experienced engineers about how they make their decisions.
 
 ## Sources
 
@@ -429,3 +447,5 @@ All three safety factors meet the requirements. Fatigue has the smallest margin.
 [3] Iowa State University, [ME 325 Lecture 24](https://www.engineering.iastate.edu/~gkstarns/me325/lecture24.pdf).
 
 [4] Iowa State University, [ME 325 Lecture 23](https://www.engineering.iastate.edu/~gkstarns/me325/lecture23.PDF).
+
+[5] Granta EduPack 2026 R1, Level 3, *Stainless steel, martensitic, Custom 465, H950*.
