@@ -1,11 +1,303 @@
 ---
 layout: project
 title: Torque Wrench Analysis
-description: Torque wrench analysis for MAE 3270
-technologies: N/A
+description: Design and analysis of a 3/8 inch drive, 600 in-lbf torque wrench for MAE 3270
+technologies: MATLAB, ANSYS, CAD
 image: /assets/images/torque-wrench.svg
 ---
 
-Torque wrench analysis project for MAE 3270 at Cornell University.
+<!-- Loads equation rendering for this page only -->
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  .tw-box  { background: #eef1f8; border-left: 5px solid #3a3f58; border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+  .tw-todo { background: #fff4e5; border: 2px dashed #d97706; border-radius: 6px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+  .tw-box > :last-child, .tw-todo > :last-child { margin-bottom: 0; }
+  .tw-table { overflow-x: auto; }
+  .tw-table table { width: 100%; margin: 1rem 0; font-size: 0.88rem; }
+  .tw-table th, .tw-table td { border-bottom: 1px solid #cfd4e2; padding: 0.35rem 0.5rem; }
+  mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+</style>
 
-*Full analysis and report coming soon.*
+For MAE 3270, I designed a non-ratcheting, 3/8 inch drive torque wrench rated for 600 in-lbf. I started from a baseline design that failed two requirements, then used hand calculations to choose a new material and handle size.
+
+<div style="clear: both;"></div>
+
+<div class="tw-box" markdown="1">
+**Design requirements**
+
+- Deflect at least 1 inch at the rated torque of 600 in-lbf
+- Safety factor of 2 for yield or brittle failure ($$X_o$$)
+- Safety factor of 2 for growth of an assumed 0.04 inch deep crack ($$X_K$$)
+- Safety factor of 1.5 for fatigue under a fully reversed ±600 in-lbf for $$10^5$$ cycles ($$X_S$$)
+- Consider cost, machinability, weight, recyclability and corrosion resistance
+</div>
+
+**Worked with:** *(add partner's name, or delete this line)*
+
+## Summary
+
+<div class="tw-table" markdown="1">
+
+| Hand calculation | Required | Baseline | My design |
+|:--|:-:|:-:|:-:|
+| Material | – | M42 steel | Custom 465 H950 |
+| Handle h × b (in) | – | 0.45 × 0.50 | 0.3125 × 0.50 |
+| Load point deflection (in) | ≥ 1 | 0.421 (fails) | **1.40** |
+| Max handle stress (ksi) | – | 35.6 | 73.7 |
+| Strength, $$X_o$$ | ≥ 2 | 10.4 | **3.24** |
+| Crack growth, $$X_K$$ | ≥ 2 | 1.06 (fails) | **3.04** |
+| Fatigue, $$X_S$$ | ≥ 1.5 | 4.22 | **1.68** |
+| Handle weight (lb) | – | 1.04 | **0.71** |
+
+</div>
+
+## The Baseline Design
+
+### Hand calculations
+
+**Inputs:** torque M = 600 in-lbf, length L = 16 in, width h = 0.45 in (in the bending direction), thickness b = 0.50 in, E = 32 × 10⁶ psi, ultimate strength 370 ksi, fracture toughness 15 ksi√in, fatigue strength 150 ksi, crack depth a = 0.04 in.
+
+I modeled the handle as a cantilever fixed at the drive. The hand force that produces the rated torque is:
+
+$$P = \frac{M}{L} = \frac{600}{16} = 37.5 \text{ lbf}$$
+
+The bending stress is largest at the drive, on the outer surface of the handle:
+
+$$\sigma_{max} = \frac{6M}{bh^2} = \frac{6(600)}{(0.50)(0.45)^2} = \mathbf{35.56 \text{ ksi}}$$
+
+The deflection uses the cantilever equation with an end load:
+
+$$I = \frac{bh^3}{12} = 3.797 \times 10^{-3} \text{ in}^4$$
+
+$$\delta = \frac{PL^3}{3EI} = \frac{(37.5)(16)^3}{3(32 \times 10^6)(3.797 \times 10^{-3})} = \mathbf{0.421 \text{ in}}$$
+
+I treated the crack as a shallow edge crack, which has a geometry factor of 1.12:
+
+$$K = 1.12\,\sigma\sqrt{\pi a} = 1.12(35.56)\sqrt{\pi(0.04)} = 14.1 \text{ ksi}\sqrt{\text{in}}$$
+
+$$X_o = \frac{370}{35.56} = 10.4 \qquad X_K = \frac{15}{14.1} = 1.06 \qquad X_S = \frac{150}{35.56} = 4.22$$
+
+The baseline fails the deflection requirement because it is too stiff. It also fails crack growth because M42 steel is strong but has low toughness.
+
+### FEM results
+
+<div class="tw-todo" markdown="1">
+**TO ADD: baseline ANSYS results**
+
+- Maximum normal stress (anywhere): \_\_\_\_ ksi, located at \_\_\_\_
+- Maximum normal stress in the handle, away from the drive: \_\_\_\_ ksi
+- Load point deflection at x = 16 in: \_\_\_\_ in
+- Stress contour and deformation plots
+</div>
+
+### How do the FEM and hand calculated stresses compare?
+
+The hand value of 35.56 ksi only covers bending in the handle. The FEM model also includes the 3/8 inch square drive, which carries the full torque in torsion. With side s = 0.375 in:
+
+$$\tau_{max} = \frac{T}{0.208\,s^3} = \frac{600}{0.208(0.375)^3} = 54.7 \text{ ksi}$$
+
+In pure shear, the maximum normal stress equals the shear stress, so the drive is already above the handle stress before any stress concentration. The sharp corner at the drive root and the edge of the clamped region raise it further. These are singular points, so the peak keeps growing as the mesh is refined. The fair comparison with beam theory is the handle surface a short distance from the drive.
+
+### How do the FEM and hand calculated displacements compare?
+
+Beam theory treats the handle as perfectly fixed at the drive. In the FEM model, the exposed 0.1 inch of the drive twists, and that rotation is multiplied by the 16 inch arm. With G = 12.4 × 10⁶ psi:
+
+$$\theta L = \frac{T\ell}{0.141\,s^4 G}L = \frac{600(0.1)}{0.141(0.375)^4(12.4 \times 10^6)}(16) \approx 0.028 \text{ in}$$
+
+The FEM deflection should therefore be larger than 0.421 in, by at least about 0.03 in. Local deformation where the drive meets the bar adds more.
+
+<div class="tw-todo" markdown="1">
+**TO ADD: comparison with my ANSYS numbers**
+
+- Handle stress, FEM vs. 35.56 ksi: \_\_\_\_ % difference
+- Deflection, FEM vs. 0.421 in: \_\_\_\_ % difference
+- Where the peak stress is, and whether that agrees with the explanation above
+</div>
+
+## My Design
+
+### Choosing the material
+
+Writing stress and deflection in terms of the torque shows how to improve the design:
+
+$$\sigma = \frac{6M}{bh^2} \qquad \delta = \frac{4ML^2}{Ebh^3}$$
+
+Deflection grows with 1/h³ but stress only grows with 1/h², so a thinner handle is an efficient way to gain sensitivity. The limit is how much stress the material can carry. I kept L = 16 in and b = 0.50 in, and compared materials at h = 5/16 in. At that size the handle stress is 73.7 ksi for every material.
+
+<div class="tw-table" markdown="1">
+
+| Material | δ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Drive $$X_o$$ |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| *Required* | *≥ 1* | *≥ 2* | *≥ 2* | *≥ 1.5* | *≥ 2* |
+| M42 steel | 1.26 | 5.0 | 0.51 ❌ | 2.0 | 3.9 |
+| 17-4PH H900* | 1.41 | 2.5 | 1.64 ❌ | 1.2 ❌ | 1.9 ❌ |
+| Ti-6Al-4V* | 2.44 | 1.7 ❌ | 2.4 | 1.0 ❌ | 1.4 ❌ |
+| **Custom 465 H950** | **1.40** | **3.2** | **3.0** | **1.7** | **2.5** |
+
+</div>
+
+<small>*Approximate typical properties, used for screening only. Drive X<sub>o</sub> uses the von Mises stress in the drive, √3 × 54.7 = 94.7 ksi.</small>
+
+A wider handle would fix 17-4PH and titanium in the handle, but the drive size is fixed at 3/8 inch, so only a stronger material helps there. That is why I chose **Custom 465 stainless steel in the H950 condition**. The trade-off is a higher cost than 17-4PH.
+
+### Choosing the handle width
+
+<div class="tw-table" markdown="1">
+
+| h (in) | σ (ksi) | δ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Weight (lb) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0.280 | 91.8 | 1.95 | 2.60 | 2.44 | 1.35 ❌ | 0.63 |
+| 0.300 | 80.0 | 1.59 | 2.99 | 2.80 | 1.55 | 0.68 |
+| **0.3125** | **73.7** | **1.40** | **3.24** | **3.04** | **1.68** | **0.71** |
+| 0.330 | 66.1 | 1.19 | 3.61 | 3.39 | 1.87 | 0.75 |
+| 0.350 | 58.8 | 0.999 ❌ | 4.07 | 3.81 | 2.11 | 0.79 |
+
+</div>
+
+Fatigue is the governing limit. At h = 0.300 in the fatigue margin is only 3%, which the stress concentration at the head could use up. h = 5/16 in leaves 12% and is a standard size.
+
+### Final hand calculations
+
+$$\sigma_{max} = \frac{6(600)}{(0.50)(0.3125)^2} = \mathbf{73.7 \text{ ksi}}$$
+
+$$\delta = \frac{4(600)(16)^2}{(28.7 \times 10^6)(0.50)(0.3125)^3} = \mathbf{1.40 \text{ in}}$$
+
+$$K = 1.12(73.7)\sqrt{\pi(0.04)} = 29.3 \text{ ksi}\sqrt{\text{in}}$$
+
+$$X_o = \frac{239}{73.7} = 3.24 \qquad X_K = \frac{89}{29.3} = 3.04 \qquad X_S = \frac{124}{73.7} = 1.68$$
+
+I used yield strength for the strength safety factor because this steel is ductile. The sensitivity is 1.40 in / 600 in-lbf = 2.3 × 10⁻³ in per in-lbf, which is **3.3 times the baseline**.
+
+**Checking the drive:** the maximum normal stress in the drive is 54.7 ksi, which gives a strength safety factor of 4.4 and a fatigue safety factor of 2.3. By the stricter von Mises measure (94.7 ksi), strength is 2.5 but fatigue is only 1.3. The drive size is set by the 3/8 inch standard, so improving this would take a larger root fillet, shot peening or a stronger steel.
+
+The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relative_url }}).
+
+## Results
+
+### 1. CAD model and dimensions
+
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/design-dimensions.png' | relative_url }}"
+       alt="Top and side views of the torque wrench with key dimensions in inches"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 1. Key dimensions in inches, not to scale. The head is wider than the handle so the drive fits.
+  </figcaption>
+</figure>
+
+<div class="tw-todo" markdown="1">
+**TO ADD: CAD image(s) showing all key dimensions**
+</div>
+
+<!-- Save the image in assets/images/torque-wrench/, then replace the TO ADD box with:
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="/fa25-portfolio-ym555-1/assets/images/torque-wrench/cad.png" alt="CAD model of the torque wrench" style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">Figure 2. CAD model.</figcaption>
+</figure>
+-->
+
+### 2. Material
+
+Custom 465 is a martensitic, age-hardenable stainless steel. H950 means it is aged at 950 °F.
+
+<div class="tw-table" markdown="1">
+
+| Property | Value | Source |
+|:--|:--|:--|
+| Yield strength | 239 ksi | Data sheet [1] |
+| Ultimate strength | 254 ksi | Data sheet [1] |
+| Fracture toughness | 89 ksi√in | Data sheet [1] |
+| Density | 0.283 lb/in³ | Data sheet [1] |
+| Young's modulus | 28.7 × 10⁶ psi | Typical value |
+| Poisson's ratio | 0.30 | Typical value |
+| Fatigue strength, 10⁵ cycles, R = −1 | 124 ksi | Estimate |
+
+</div>
+
+I estimated the fatigue strength from the ultimate strength, using a straight line on log-log axes from 0.75 × 254 = 190.5 ksi at 10³ cycles to 100 ksi at 10⁶ cycles, the usual limit for steels above 200 ksi [3, 4].
+
+<div class="tw-todo" markdown="1">
+**TO ADD: Granta check** – confirm Young's modulus, Poisson's ratio and fatigue strength. If the fatigue strength changes, update the fatigue safety factor.
+</div>
+
+### 3. Loads and boundary conditions
+
+All displacements are fixed on the drive's four side faces and top over its upper 0.4 in. A force of 37.5 lbf acts perpendicular to the handle at x = 16 in, which gives 37.5 × 16 = 600 in-lbf.
+
+<div class="tw-todo" markdown="1">
+**TO ADD: ANSYS image showing the fixed support and applied force**
+</div>
+
+### 4. Stress contour
+
+<div class="tw-todo" markdown="1">
+**TO ADD: ANSYS contour plot of maximum principal (normal) stress**
+</div>
+
+### 5. FEM summary
+
+<div class="tw-todo" markdown="1">
+**TO ADD: ANSYS results for my design**
+
+<div class="tw-table" markdown="1">
+
+| | Hand | ANSYS |
+|:--|:-:|:-:|
+| Max normal stress, handle (ksi) | 73.7 | \_\_\_\_ |
+| Max normal stress, anywhere (ksi) | – | \_\_\_\_ |
+| Load point deflection (in) | 1.40 | \_\_\_\_ |
+
+</div>
+
+Location of the overall peak stress: \_\_\_\_
+</div>
+
+### 6. Weight, cost and environment
+
+- **Weight:** about 0.95 lb for the whole part, including the head, drive and grip. The 16 inch handle section is 0.71 lb, compared with 1.04 lb for the baseline.
+- **Corrosion resistance:** good. The supplier describes it as close to Type 304 stainless [2].
+- **Machinability:** best machined in the softer annealed condition, then aged at 950 °F.
+- **Recyclability:** stainless steels are widely recycled.
+
+<div class="tw-todo" markdown="1">
+**TO ADD from Granta**
+
+- Cost: \_\_\_\_ $/lb × 0.95 lb = $ \_\_\_\_
+- Machinability rating and recyclability entry
+</div>
+
+## Reflection
+
+**What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
+
+<div class="tw-todo" markdown="1">
+**TO ADD: your answer**
+</div>
+
+**What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
+
+<div class="tw-todo" markdown="1">
+**TO ADD: your answer**
+</div>
+
+**Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
+
+<div class="tw-todo" markdown="1">
+**TO ADD: your answer**
+</div>
+
+**Why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
+
+<div class="tw-todo" markdown="1">
+**TO ADD: your answer**
+</div>
+
+## Sources
+
+[1] United Performance Metals, [Custom 465 data sheet](https://www.upmet.com/sites/default/files/datasheets/custom-465.pdf).
+
+[2] Carpenter Technology, [Custom 465 Advanced Stainless](https://www.carpentertechnology.com/blog/custom-465).
+
+[3] Iowa State University, [ME 325 Lecture 24](https://www.engineering.iastate.edu/~gkstarns/me325/lecture24.pdf).
+
+[4] Iowa State University, [ME 325 Lecture 23](https://www.engineering.iastate.edu/~gkstarns/me325/lecture23.PDF).
