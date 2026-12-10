@@ -81,22 +81,47 @@ The baseline fails the deflection requirement because it is too stiff. It also f
 
 ### FEM results
 
-<div class="tw-todo" markdown="1">
-**TO ADD: baseline ANSYS results**
+I analyzed the baseline design in ANSYS Mechanical with a static structural model at the rated torque. The handle bends sideways, and the deflection increases from the drive to the loaded end.
 
-- Maximum normal stress (anywhere): \_\_\_\_ ksi, located at \_\_\_\_
-- Maximum normal stress in the handle, away from the drive: \_\_\_\_ ksi
-- Load point deflection at x = 16 in: \_\_\_\_ in
-- Stress contour and deformation plots
-</div>
+**Load point deflection from FEM: 0.467 in**
+
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/baseline-deformation.png' | relative_url }}"
+       alt="ANSYS total deformation plot of the baseline torque wrench, with a maximum of 0.4667 inches at the loaded end"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 1. Total deformation of the baseline design in ANSYS, in inches. The maximum is 0.4667 in at the loaded end. The outline shows the undeformed shape.
+  </figcaption>
+</figure>
+
+**Maximum normal stress from FEM (anywhere): 96.2 ksi**
+
+<figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/torque-wrench/baseline-normal-stress.png' | relative_url }}"
+       alt="ANSYS plot of normal stress along the handle of the baseline torque wrench, from -81316 to 96156 psi"
+       style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+    Figure 2. Normal stress along the length of the handle (Z axis) for the baseline design, in psi. One side of the handle is in tension and the other is in compression. The maximum is 96,156 psi.
+  </figcaption>
+</figure>
+
+The plot shows the expected bending pattern. One side of the handle is in tension, the opposite side is in compression, and the stress drops toward zero at the loaded end, where the bending moment is zero.
 
 ### How do the FEM and hand calculated stresses compare?
 
-The hand value of 35.56 ksi only covers bending in the handle. The FEM model also includes the 3/8 inch square drive, which carries the full torque in torsion. With side s = 0.375 in:
+The maximum FEM stress is 96.2 ksi, which is **2.7 times the hand calculated value** of 35.56 ksi:
 
-$$\tau_{max} = \frac{T}{0.208\,s^3} = \frac{600}{0.208(0.375)^3} = 54.7 \text{ ksi}$$
+$$\frac{96.16}{35.56} = 2.7$$
 
-In pure shear, the maximum normal stress equals the shear stress, so the drive is already above the handle stress before any stress concentration. The sharp corner at the drive root and the edge of the clamped region raise it further. These are singular points, so the peak keeps growing as the mesh is refined. The fair comparison with beam theory is the handle surface a short distance from the drive.
+The difference comes from what each method includes. The hand calculation only covers bending in a uniform handle. In the FEM model, the full load has to pass from the handle into the much smaller 3/8 inch square drive. This concentrates the stress at the sharp corner where the drive meets the handle. A sharp corner is a singular point in an elastic model, so the peak value depends on the mesh and keeps growing as the mesh is refined.
+
+Because of this, the peak should not be compared directly with beam theory. The fair comparison is the stress on the side of the handle a short distance from the drive.
+
+<div class="tw-todo" markdown="1">
+**TO ADD: handle stress from a path in ANSYS**
+
+- Normal stress on the side of the handle near the drive: \_\_\_\_ ksi, compared with 35.56 ksi from the hand calculation (\_\_\_\_ % difference)
+</div>
 
 ### How do the FEM and hand calculated displacements compare?
 
@@ -104,15 +129,11 @@ Beam theory treats the handle as perfectly fixed at the drive. In the FEM model,
 
 $$\theta L = \frac{T\ell}{0.141\,s^4 G}L = \frac{600(0.1)}{0.141(0.375)^4(12.4 \times 10^6)}(16) \approx 0.028 \text{ in}$$
 
-The FEM deflection should therefore be larger than 0.421 in, by at least about 0.03 in. Local deformation where the drive meets the bar adds more.
+This predicts a total of about 0.421 + 0.028 = 0.449 in. The FEM deflection is 0.467 in, which is **10.8% higher than the hand calculation**:
 
-<div class="tw-todo" markdown="1">
-**TO ADD: comparison with my ANSYS numbers**
+$$\frac{0.4667 - 0.4214}{0.4214} \times 100 = 10.8\%$$
 
-- Handle stress, FEM vs. 35.56 ksi: \_\_\_\_ % difference
-- Deflection, FEM vs. 0.421 in: \_\_\_\_ % difference
-- Where the peak stress is, and whether that agrees with the explanation above
-</div>
+Drive twist explains about 0.028 in of the 0.045 in difference. The remaining 0.017 in is likely from local deformation where the drive meets the handle, which beam theory does not include. Both methods show that the baseline fails the 1 inch deflection requirement.
 
 ## My Design
 
@@ -123,6 +144,12 @@ Writing stress and deflection in terms of the torque shows how to improve the de
 $$\sigma = \frac{6M}{bh^2} \qquad \delta = \frac{4ML^2}{Ebh^3}$$
 
 Deflection grows with 1/h³ but stress only grows with 1/h², so a thinner handle is an efficient way to gain sensitivity. The limit is how much stress the material can carry. I kept L = 16 in and b = 0.50 in, and compared materials at h = 5/16 in. At that size the handle stress is 73.7 ksi for every material.
+
+I also checked the 3/8 inch square drive, which carries the full torque in torsion. With side s = 0.375 in:
+
+$$\tau_{max} = \frac{T}{0.208\,s^3} = \frac{600}{0.208(0.375)^3} = 54.7 \text{ ksi}$$
+
+The von Mises stress in the drive is √3 × 54.7 = 94.7 ksi. This is the same for every design because the drive size is fixed.
 
 <div class="tw-table" markdown="1">
 
@@ -136,7 +163,7 @@ Deflection grows with 1/h³ but stress only grows with 1/h², so a thinner handl
 
 </div>
 
-<small>*Approximate typical properties, used for screening only. Drive X<sub>o</sub> uses the von Mises stress in the drive, √3 × 54.7 = 94.7 ksi.</small>
+<small>*Approximate typical properties, used for screening only. Drive X<sub>o</sub> uses the 94.7 ksi von Mises stress.</small>
 
 A wider handle would fix 17-4PH and titanium in the handle, but the drive size is fixed at 3/8 inch, so only a stronger material helps there. That is why I chose **Custom 465 stainless steel in the H950 condition**. The trade-off is a higher cost than 17-4PH.
 
@@ -168,7 +195,7 @@ $$X_o = \frac{239}{73.7} = 3.24 \qquad X_K = \frac{89}{29.3} = 3.04 \qquad X_S =
 
 I used yield strength for the strength safety factor because this steel is ductile. The sensitivity is 1.40 in / 600 in-lbf = 2.3 × 10⁻³ in per in-lbf, which is **3.3 times the baseline**.
 
-**Checking the drive:** the maximum normal stress in the drive is 54.7 ksi, which gives a strength safety factor of 4.4 and a fatigue safety factor of 2.3. By the stricter von Mises measure (94.7 ksi), strength is 2.5 but fatigue is only 1.3. The drive size is set by the 3/8 inch standard, so improving this would take a larger root fillet, shot peening or a stronger steel.
+**Checking the drive:** in pure torsion, the maximum normal stress in the drive equals the shear stress, 54.7 ksi. This gives a strength safety factor of 4.4 and a fatigue safety factor of 2.3. By the stricter von Mises measure (94.7 ksi), strength is 2.5 but fatigue is only 1.3. The drive size is set by the 3/8 inch standard, so improving this would take a larger root fillet, shot peening or a stronger steel.
 
 The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relative_url }}).
 
@@ -181,7 +208,7 @@ The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relativ
        alt="Top and side views of the torque wrench with key dimensions in inches"
        style="width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
-    Figure 1. Key dimensions in inches, not to scale. The head is wider than the handle so the drive fits.
+    Figure 3. Key dimensions in inches, not to scale. The head is wider than the handle so the drive fits.
   </figcaption>
 </figure>
 
@@ -192,7 +219,7 @@ The MATLAB script I used is [here]({{ '/assets/torque_wrench_design.m' | relativ
 <!-- Save the image in assets/images/torque-wrench/, then replace the TO ADD box with:
 <figure style="max-width: 700px; margin: 1.5rem auto; text-align: center;">
   <img src="/fa25-portfolio-ym555-1/assets/images/torque-wrench/cad.png" alt="CAD model of the torque wrench" style="width: 100%; height: auto; border-radius: 8px;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">Figure 2. CAD model.</figcaption>
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">Figure 4. CAD model.</figcaption>
 </figure>
 -->
 
@@ -231,7 +258,7 @@ All displacements are fixed on the drive's four side faces and top over its uppe
 ### 4. Stress contour
 
 <div class="tw-todo" markdown="1">
-**TO ADD: ANSYS contour plot of maximum principal (normal) stress**
+**TO ADD: ANSYS contour plot of normal stress (same setup as Figure 2)**
 </div>
 
 ### 5. FEM summary
