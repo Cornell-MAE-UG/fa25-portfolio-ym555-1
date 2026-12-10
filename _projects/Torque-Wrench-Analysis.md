@@ -251,10 +251,16 @@ I estimated the fatigue strength from the ultimate strength, using a straight li
 
 ### 3. Loads and boundary conditions
 
-All displacements are fixed on the drive's four side faces and top over its upper 0.4 in. A force of 37.5 lbf acts perpendicular to the handle on its end face, 16 in from the center of the drive, which gives 37.5 × 16 = 600 in-lbf.
+I exported the CAD model from Fusion as a STEP file and analyzed it in ANSYS Mechanical as a static structural problem. The drive is split into two bodies, so that only its top 0.4 in can be clamped. In this model, the handle runs along X, its 0.3125 in width is along Y, and the drive points along Z.
+
+1. **Material:** I modeled the steel as linear elastic and isotropic, with E = 28.7 × 10⁶ psi and a Poisson's ratio of 0.30.
+2. **Mesh:** I used an element size of 0.1 in for the handle and a finer 0.05 in for the drive, where the stress changes quickly.
+3. **Support:** I set the X, Y and Z displacements to zero on the outer faces of the top 0.4 in of the drive. This represents the drive held in a socket.
+4. **Load:** I applied a 37.5 lbf force in the Y direction on the end face of the handle, 16 in from the center of the drive. This gives the rated torque, 37.5 × 16 = 600 in-lbf.
+5. **Results:** The outputs are the total deformation and the normal stress along the length of the handle (X axis).
 
 <div class="tw-todo" markdown="1">
-**TO ADD: ANSYS image showing the fixed support and applied force**
+**TO ADD:** ANSYS image showing the fixed support and applied force, and the reaction moment at the support: \_\_\_\_ in-lbf (should be 600)
 </div>
 
 ### 4. Stress contour
