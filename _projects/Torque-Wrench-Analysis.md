@@ -3,7 +3,8 @@ layout: project
 title: Torque Wrench Analysis
 description: Design and analysis of a 3/8 inch drive, 600 in-lbf torque wrench for MAE 3270
 technologies: MATLAB, ANSYS, CAD
-image: /assets/images/torque-wrench.svg
+image: /assets/images/torque-wrench/thumbnail.png
+imagealt: ANSYS total deformation plot of my torque wrench design
 ---
 
 <!-- Loads equation rendering for this page only -->
